@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic setup -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+    <title>Skills Test</title>
+
+    <py-config>
+        packages = ['numpy', 'matplotlib']
+    </py-config>
+    
+    <style>
+    body {
+        font-family: 'Nunito', sans-serif;
+        background-color: #f5e9c8;
+        background-image:
+            repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 18px,
+                rgba(139, 90, 30, 0.13) 18px,
+                rgba(139, 90, 30, 0.13) 36px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 18px,
+                rgba(139, 90, 30, 0.13) 18px,
+                rgba(139, 90, 30, 0.13) 36px
+            ),
+            repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 35px,
+                rgba(101, 60, 10, 0.18) 35px,
+                rgba(101, 60, 10, 0.18) 37px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 35px,
+                rgba(101, 60, 10, 0.18) 35px,
+                rgba(101, 60, 10, 0.18) 37px
+            );
+        background-size: 36px 36px;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .card{
+        background: rgba(255, 248, 220, 0.75);
+        backdrop-filter: blur(18px);
+        padding: 42px;
+        width: 520px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(120, 80, 20, 0.10);
+        border: 1px solid rgba(212, 175, 90, 0.45);
+        margin: auto;
+        margin-top: 140px;
+    }
+
+    h2{
+        margin-bottom: 10px;
+        font-weight: 800;
+        font-size: 34px;
+        color: #6b4a1e;
+    }
+
+    input{
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(180, 130, 50, 0.2);
+        background: rgba(255, 255, 255, 0.88);
+        outline: none;
+        transition: 0.25s ease;
+        box-sizing: border-box;
+        font-size: 15px;
+        color: #6b4a1e;
+    }
+
+    input:focus{
+        border-color: rgba(180, 130, 50, 0.5);
+        box-shadow: 0 0 0 4px rgba(212, 175, 90, 0.2);
+    }
+
+    #output{
+        display: block;
+        margin-top: 25px;
+        border-radius: 20px;
+        height: 260px;              
+        overflow: hidden;
+        padding: 16px;
+        box-sizing: border-box;   
+        background: rgba(255, 252, 239, 0.78);
+        border: 1px solid rgba(212, 175, 90, 0.3);
+        box-shadow: inset 0 1px 8px rgba(255,248,220,0.6), 0 4px 12px rgba(120, 80, 20, 0.05);
+    }
+
+    #output canvas, #output img{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    #output > * {
+        height: 100%;
+    }
+
+    .navbar-wrapper{
+        position: fixed;
+        top: 18px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    .navbar{
+        width: 88%;
+        max-width: 1100px;
+        padding: 14px 28px;
+        border-radius: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(212, 175, 90, 0.5);
+        box-shadow: 0 8px 20px rgba(120, 80, 20, 0.08);
+    }
+
+    .nav-title{
+        font-weight: 800;
+        color: #7a5018;
+        font-size: 16px;
+    }
+
+    .nav-links a{
+        margin-left: 26px;
+        text-decoration: none;
+        color: #8a6530;
+        font-size: 14px;
+        transition: all 0.25s ease;
+        padding: 4px 6px;
+        border-radius: 6px;
+    }
+
+    .nav-links a:hover{
+        color: #5a3a10;
+        background: rgba(180, 120, 30, 0.10);
+    }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar-wrapper">
+    <div class="navbar">
+        <div class="nav-title">10 - Topaz</div>
+        <div class="nav-links">
+            <a href="list.html">Classmate List</a>
+            <a href="index.html">Attendance Tracker</a>
+            <a href="gallery.html">Gallery</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Card -->
+<div class="card">
+
+    <h2>Attendance Checker</h2>
+
+    <input id="Mon" type="number" placeholder="Monday absences">
+    <input id="Tue" type="number" placeholder="Tuesday absences">
+    <input id="Wed" type="number" placeholder="Wednesday absences">
+    <input id="Thu" type="number" placeholder="Thursday absences">
+    <input id="Fri" type="number" placeholder="Friday absences">
+
+    <form>
+        <input type="button" py-click="check_attendance" value="Check Attendance">
+    </form>
+
+    <div id="output"></div>
+
+</div>
+
+<script type="py" src="main.py"></script>
+
+</body>
+</html> 
